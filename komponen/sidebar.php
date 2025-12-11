@@ -30,25 +30,25 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="mahasiswa.php" class="nav-link">
+                            <a href="mahasiswa_index.php" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Mahasiswa</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="dosen.php" class="nav-link">
+                            <a href="dosen_index.php" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Dosen</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="matkul.php" class="nav-link">
+                            <a href="matkul_index.php" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Matkul</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="nilai.php" class="nav-link">
+                            <a href="nilai_index.php" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Nilai</p>
                             </a>

@@ -7,7 +7,7 @@ $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 if (!$conn) {
     die("Gagal Terhubungan Ke Mysql: " . mysqli_connect_error());
 }
-$sql = 'SELECT * FROM tbl_matkul';
+$sql = 'SELECT * FROM tbl_mahasiswa';
 $query =  mysqli_query($conn, $sql);
 if (!$query) {
     die("Sql Error: " . mysqli_error($conn));
@@ -31,11 +31,14 @@ require('komponen/topbar.php');
                 <div class="col-sm-6">
                     <h3 class="mb-0">Unfixed Layout</h3>
                 </div>
+
+
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
                         <li class="breadcrumb-item"><a href="#">Home</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Unfixed Layout</li>
                     </ol>
+
                 </div>
             </div>
             <!--end::Row-->
@@ -44,6 +47,7 @@ require('komponen/topbar.php');
     </div>
     <!--end::App Content Header-->
     <!--begin::App Content-->
+    <a href="tambah_mhs.php">*Tambah Data Mahasiswa</a>
     <div class="app-content">
         <!--begin::Container-->
         <div class="container-fluid">
@@ -65,23 +69,34 @@ require('komponen/topbar.php');
                                 </button>
                             </div>
                         </div>
+
+
+
                         <table border="1">
 
                             <thead>
                                 <tr>
-                                    <th>KODE MATKUL</th>
-                                    <th>NAMA MATKUL</th>
-                                    <th>SKS</th>
-                                    <th>NIDN</th>
+                                    <th>NIM</th>
+                                    <th>Nama</th>
+                                    <th>Prodi</th>
+                                    <th>Angkatan</th>
+                                    <th>Email</th>
+                                    <th>Aksi</th>
+
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php while ($row = mysqli_fetch_assoc($query)) : ?>
                                     <tr>
-                                        <td><?php echo $row['kodeMatkul']; ?></td>
-                                        <td><?php echo $row['namaMatkul']; ?></td>
-                                        <td><?php echo $row['sks']; ?></td>
-                                        <td><?php echo $row['nidn']; ?></td>
+                                        <td><?php echo $row['nim']; ?></td>
+                                        <td><?php echo $row['nama']; ?></td>
+                                        <td><?php echo $row['prodi']; ?></td>
+                                        <td><?php echo $row['angkatan']; ?></td>
+                                        <td><?php echo $row['email']; ?></td>
+                                        <td>
+                                            <a href="edit_mhs.php?nim=<?php echo $row['nim']; ?>">Edit</a>
+                                            <a href="delete_mhs.php?nim=<?php echo $row['nim']; ?>"> Hapus</a>
+                                        </td>
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>

@@ -7,7 +7,7 @@ $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 if (!$conn) {
     die("Gagal Terhubungan Ke Mysql: " . mysqli_connect_error());
 }
-$sql = 'SELECT * FROM tbl_nilai';
+$sql = 'SELECT * FROM tbl_matkul';
 $query =  mysqli_query($conn, $sql);
 if (!$query) {
     die("Sql Error: " . mysqli_error($conn));
@@ -29,7 +29,7 @@ require('komponen/topbar.php');
             <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
-                    <h3 class="mb-0">Unfixed Layout</h3>
+                    <h3 class="mb-0">MATA KULIAH</h3>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
@@ -44,6 +44,7 @@ require('komponen/topbar.php');
     </div>
     <!--end::App Content Header-->
     <!--begin::App Content-->
+    <a href="tambah_mtkl.php">*Tambah Data Mata Kuliah</a>
     <div class="app-content">
         <!--begin::Container-->
         <div class="container-fluid">
@@ -69,24 +70,23 @@ require('komponen/topbar.php');
 
                             <thead>
                                 <tr>
-                                    <th>ID NILAI</th>
-                                    <th>NILAI</th>
-                                    <th>NILAI HURUF</th>
                                     <th>KODE MATKUL</th>
-                                    <th>NIM</th>
+                                    <th>NAMA MATKUL</th>
+                                    <th>SKS</th>
                                     <th>NIDN</th>
-
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php while ($row = mysqli_fetch_assoc($query)) : ?>
                                     <tr>
-                                        <td><?php echo $row['id_nilai']; ?></td>
-                                        <td><?php echo $row['nilai']; ?></td>
-                                        <td><?php echo $row['nilaiHuruf']; ?></td>
-                                        <td><?php echo $row['kodeMatkul']; ?></td>
-                                        <td><?php echo $row['nim']; ?></td>
+                                        <td><?php echo $row['kodematkul']; ?></td>
+                                        <td><?php echo $row['namamatkul']; ?></td>
+                                        <td><?php echo $row['sks']; ?></td>
                                         <td><?php echo $row['nidn']; ?></td>
+                                        <td>
+                                            <a href="edit_mtkl.php?kodematkul=<?php echo $row['kodematkul']; ?>">Edit</a>
+                                            <a href="delete_mtkl.php?kodematkul=<?php echo $row['kodematkul']; ?>">Hapus</a>
+                                        </td>
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>

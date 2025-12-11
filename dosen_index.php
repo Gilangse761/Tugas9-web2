@@ -29,7 +29,7 @@ require('komponen/topbar.php');
             <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
-                    <h3 class="mb-0">Unfixed Layout</h3>
+                    <h3 class="mb-0">Data Dosen</h3>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
@@ -44,6 +44,7 @@ require('komponen/topbar.php');
     </div>
     <!--end::App Content Header-->
     <!--begin::App Content-->
+    <a href="tambah_dsn.php">*Tambah Data Dosen</a>
     <div class="app-content">
         <!--begin::Container-->
         <div class="container-fluid">
@@ -65,6 +66,7 @@ require('komponen/topbar.php');
                                 </button>
                             </div>
                         </div>
+
                         <table border="1">
 
                             <thead>
@@ -73,6 +75,7 @@ require('komponen/topbar.php');
                                     <th>NAMA</th>
                                     <th>PRODI</th>
                                     <th>Email</th>
+                                    <th>Aksi</th>
 
                                 </tr>
                             </thead>
@@ -83,6 +86,11 @@ require('komponen/topbar.php');
                                         <td><?php echo $row['nama']; ?></td>
                                         <td><?php echo $row['prodi']; ?></td>
                                         <td><?php echo $row['email']; ?></td>
+                                        <td>
+                                            <a href="edit_dsn.php?nidn=<?php echo $row['nidn']; ?>">Edit</a>
+                                            <a href="delete_dsn.php?nidn=<?php echo $row['nidn']; ?>"
+                                                onclick="return confirm('Yakin Ingin Menghapus Data?')">Hapus</a>
+                                        </td>
 
                                     </tr>
                                 <?php endwhile; ?>
