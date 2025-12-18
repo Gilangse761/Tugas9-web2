@@ -1,4 +1,11 @@
 <?php
+include 'blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header("location: index.php");
+    exit();
+}
+?>
+<?php
 //buka jalur koneksi ke database
 include 'koneksi.php';
 //ambil data nim sebagai acuan

@@ -1,4 +1,7 @@
 <?php
+include 'blok.php';
+
+
 require('komponen/header.php');
 require('komponen/sidebar.php');
 require('komponen/topbar.php');

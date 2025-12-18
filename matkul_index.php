@@ -1,12 +1,6 @@
 <?php
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = 'gilang1';
-$db_name = 'kampus';
-$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-if (!$conn) {
-    die("Gagal Terhubungan Ke Mysql: " . mysqli_connect_error());
-}
+include 'blok.php';
+include 'koneksi.php';
 $sql = 'SELECT * FROM tbl_matkul';
 $query =  mysqli_query($conn, $sql);
 if (!$query) {
@@ -30,6 +24,8 @@ require('komponen/topbar.php');
             <div class="row">
                 <div class="col-sm-6">
                     <h3 class="mb-0">MATA KULIAH</h3>
+                    <p>user ini : <?php echo $_SESSION['login_user']; ?></p>
+                    <p>role ini : <?php echo $_SESSION['role']; ?></p>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">

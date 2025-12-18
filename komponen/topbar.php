@@ -10,6 +10,9 @@
               </li>
               <li class="nav-item d-none d-md-block"><a href="index.php" class="nav-link">Home</a></li>
               <li class="nav-item d-none d-md-block"><a href="about.php" class="nav-link">About</a></li>
+              <li class="nav-item d-none d-md-block"><a href="login.php" class="nav-link">Login</a></li>
+              <li class="nav-item d-none d-md-block"><a href="logout.php" class="nav-link">Logout</a></li>
+
           </ul>
           <!--end::Start Navbar Links-->
           <!--begin::End Navbar Links-->

@@ -1,4 +1,11 @@
 <?php
+include 'blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header("location: index.php");
+    exit();
+}
+?>
+<?php
 include 'koneksi.php';
 $query = "SELECT 
 tbl_dosen.nidn,

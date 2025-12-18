@@ -1,3 +1,10 @@
+<?php
+include 'blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header("location: index.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
