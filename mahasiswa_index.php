@@ -72,6 +72,7 @@ require('komponen/topbar.php');
 
                             <thead>
                                 <tr>
+                                    <th>FOTO</th>
                                     <th>NIM</th>
                                     <th>Nama</th>
                                     <th>Prodi</th>
@@ -84,11 +85,13 @@ require('komponen/topbar.php');
                             <tbody>
                                 <?php while ($row = mysqli_fetch_assoc($query)) : ?>
                                     <tr>
+                                        <td><img src="<?php echo $row['foto']; ?>" alt="" width="100px"></td>``
                                         <td><?php echo $row['nim']; ?></td>
                                         <td><?php echo $row['nama']; ?></td>
                                         <td><?php echo $row['prodi']; ?></td>
                                         <td><?php echo $row['angkatan']; ?></td>
                                         <td><?php echo $row['email']; ?></td>
+
                                         <td>
                                             <a href="edit_mhs.php?nim=<?php echo $row['nim']; ?>">Edit</a>
                                             <a href="delete_mhs.php?nim=<?php echo $row['nim']; ?>"> Hapus</a>

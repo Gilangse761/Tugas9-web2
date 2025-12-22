@@ -1,19 +1,31 @@
 <?php
 include 'koneksi.php';
 
-$vnim = $_POST['nim'];
-$vnama = $_POST['nama'];
-$vprodi = $_POST['prodi'];
-$vangkatan = $_POST['angkatan'];
-$vemail = $_POST['email'];
+$namaFile = $_FILES['fileFoto']['name'];
+$lokasiSementara = $_FILES['fileFoto']['tmp_name'];
+$lokasiTujuan = 'folderFoto/' . $namaFile;
 
-$queryUpdate = "UPDATE tbl_mahasiswa SET 
-    nama = '$vnama',
-    prodi = '$vprodi',
-    angkatan = '$vangkatan',
-    email = '$vemail'
-WHERE nim = '$vnim'";
+$terupload = move_uploaded_file($lokasiSementara, $lokasiTujuan);
+if ($terupload) {
 
-mysqli_query($conn, $queryUpdate);
+    $vnim = $_POST['nim'];
+    $vnama = $_POST['nama'];
+    $vprodi = $_POST['prodi'];
+    $vangkatan = $_POST['angkatan'];
+    $vemail = $_POST['email'];
+    $vfoto = $lokasiTujuan;
 
-header('location: mahasiswa_index.php');
+    $queryUpdate = "UPDATE tbl_mahasiswa SET
+nama='$vnama',
+prodi='$vprodi',
+email='$vemail',
+foto='$lokasiTujuan'
+WHERE nim='$vnim'";
+
+
+    mysqli_query($conn, $queryUpdate);
+
+    header('location: mahasiswa_index.php');
+} else {
+    echo "Gagal upload foto";
+}

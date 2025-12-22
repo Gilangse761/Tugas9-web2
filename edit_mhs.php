@@ -29,7 +29,7 @@ $mhs = mysqli_fetch_array($data);
 
 <body>
     <h3>Edit Data Mahasiswa</h3>
-    <form action="proses_edit_mhs.php" method="post">
+    <form action="proses_edit_mhs.php" method="post" enctype="multipart/form-data">
         <table>
             <tr>
                 <td>NIM</td>
@@ -72,6 +72,13 @@ $mhs = mysqli_fetch_array($data);
             <tr>
                 <td>EMAIL</td>
                 <td><input type="email" name="email" value="<?php echo $mhs['email']; ?>"></input></td>
+            </tr>
+
+            <td>FOTO</td>
+            <td>
+                <img src="<?php echo $mhs['foto']; ?>" width="100px" height="auto">
+                <input type="file" name="fileFoto" id="">
+            </td>
             </tr>
 
 

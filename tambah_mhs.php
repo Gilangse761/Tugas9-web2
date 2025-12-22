@@ -14,7 +14,7 @@ if ($_SESSION['role'] == 'mhs') {
 
 <body>
     <h3>Tambah Data Mahasiswa</h3>
-    <form action="simpan_mhs.php" method="post">
+    <form action="simpan_mhs.php" method="post" enctype="multipart/form-data">
         <table>
             <tr>
                 <td>NIM</td>
@@ -59,6 +59,14 @@ if ($_SESSION['role'] == 'mhs') {
             <tr>
                 <td>EMAIL</td>
                 <td><input type="email" name="email"></input></td>
+            </tr>
+
+            <tr>
+                <td>FOTO</td>
+                <td>
+                    <img src="<?php echo $mhs['foto']; ?>" width="100px" height="auto">
+                    <input type="file" name="fileFoto" id="">
+                </td>
             </tr>
 
 
